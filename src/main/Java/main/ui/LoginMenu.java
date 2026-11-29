@@ -3,13 +3,21 @@ package main.ui;
 import java.util.List;
 import main.repository.CsvUtil;
 
-public class LoginMenu{
+/**
+ * Handles user login for the student records system.
+ * Reads user IDs and roles from users.csv and identifies
+ * if a user is a student, faculty member or department user.
+ */
+public class LoginMenu {
 
     private static final String USERS_FILE = "Data/users.csv";
 
     private final InputHelper input;
 
-    public LoginMenu(){
+    /**
+     * Creates a login menu with a new InputHelper object.
+     */
+    public LoginMenu() {
         this(new InputHelper());
     }
 
@@ -18,44 +26,63 @@ public class LoginMenu{
      *
      * @param input the shared input helper created by Main
      */
-    public LoginMenu(InputHelper input){
+    public LoginMenu(InputHelper input) {
         this.input = input;
     }
 
     /**
-     * Asks for a user ID and looks it up in users.csv.
+     * Asks the user to enter their ID and searches for
+     * a matching record in users.csv.
      *
-     * @return {id, role} for a known user, or null if the ID is not found
+     * @return a String array containing the user ID and role,
+     *         or null if the ID is not found
      */
-    public String[] login(){
+    public String[] login() {
         String id = input.readText("Enter your user ID: ").trim();
         List<String[]> users = CsvUtil.readAll(USERS_FILE);
 
-        for(int i = 1; i < users.size();i++){
+        for (int i = 1; i < users.size(); i++) {
             String[] user = users.get(i);
-            if(user.length == 2 && id.equals(user[0].trim())){
-                return new String[] {user[0].trim(), user[1].trim()};
+
+            if (user.length == 2 && id.equals(user[0].trim())) {
+                return new String[] {
+                    user[0].trim(), user[1].trim()
+                };
             }
         }
+
         System.out.println("User ID not found");
         return null;
     }
 
-    public void start(){
+    /**
+     * Starts the login process.
+     * If a valid user is found, the user's role is passed
+     * to openMenuForRole().
+     */
+    public void start() {
         String[] user = login();
-        if(user != null){
+
+        if (user != null) {
             openMenuForRole(user[1]);
         }
     }
 
-    public void openMenuForRole(String role){
-        if("STUDENT".equals(role)){
+    /**
+     * Displays a message based on the user's role.
+     * Supports STUDENT, FACULTY and DEPARTMENT roles.
+     * Displays an error message if the role is not recognised.
+     *
+     * @param role the role of the logged-in user
+     */
+    public void openMenuForRole(String role) {
+        if ("STUDENT".equals(role)) {
             System.out.println("Opening Student Menu");
-        }else if("FACULTY".equals(role)){
+        } else if ("FACULTY".equals(role)) {
             System.out.println("Opening Faculty Menu");
-        }else if("DEPARTMENT".equals(role)){
+        } else if ("DEPARTMENT".equals(role)) {
             System.out.println("Opening Department Menu");
-        }else{
+        } else {
             System.out.println("Invalid role");
         }
     }
