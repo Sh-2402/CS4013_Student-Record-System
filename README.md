@@ -24,7 +24,7 @@ Option 1: IntelliJ IDEA
 File → Open and select the project folder.
 If asked, set the Project SDK to Java 21 (File → Project Structure → Project).
 In the Project panel, open src/main/Java/Main.java.
-Click the green ▶ next to public static void main and choose Run 'Main.main()'.
+Click the green  next to public static void main and choose Run 'Main.main()'.
 The program starts in the Run window at the bottom. Type your choices there.
 Option 2: VS Code
 Install the Extension Pack for Java (Microsoft) if you don't have it.
