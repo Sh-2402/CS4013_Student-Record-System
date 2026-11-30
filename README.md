@@ -22,23 +22,41 @@ Important: always run from the project root folder (the folder that contains Dat
 
 Option 1: IntelliJ IDEA
 File → Open and select the project folder.
+
 If asked, set the Project SDK to Java 21 (File → Project Structure → Project).
+
 In the Project panel, open src/main/Java/Main.java.
+
 Click the green  next to public static void main and choose Run 'Main.main()'.
+
 The program starts in the Run window at the bottom. Type your choices there.
+
 Option 2: VS Code
+
 Install the Extension Pack for Java (Microsoft) if you don't have it.
+
 File → Open Folder and select the project folder.
+
 Open src/main/Java/Main.java.
+
 Click Run just above public static void main.
+
 The program starts in the Terminal panel at the bottom. Type your choices there.
+
 Option 3: Terminal / command prompt
+
 Open a terminal and go to the project folder, for example:
+
 cd C:\Users\<you>\Documents\GitHub\CS4013_Student-Record-System
+
 Compile the program (this creates an out folder):
+
 javac -d out -sourcepath src/main/Java src/main/Java/Main.java
+
 Run it:
+
 java -cp out Main
+
 Using the program
 1) At the start screen, enter 1 to log in (or 2 to exit).
 2) Enter a user ID from the Test logins table below, for example 101.
